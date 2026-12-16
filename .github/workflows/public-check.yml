@@ -20,8 +20,9 @@ jobs:
           echo
           grep -F 'id="download"' public.html || echo 'Download link missing'
           curl -fsSL --retry 3 --retry-all-errors "${base}SHA256.txt" -o hashes
-          cat hashes
-          grep -E '^[0-9a-f]{64}  PhongThuAm-Setup-x64.exe$' hashes > expected
+          tr -d '\r' < hashes > normalized
+          cat normalized
+          grep -E '^[0-9a-f]{64}  PhongThuAm-Setup-x64.exe$' normalized > expected
           curl -fsSL --retry 3 --retry-all-errors -D headers "${base}PhongThuAm-Setup-x64.exe" -o PhongThuAm-Setup-x64.exe
           grep -iE '^HTTP|^content-type|^content-length' headers
           sha256sum PhongThuAm-Setup-x64.exe
