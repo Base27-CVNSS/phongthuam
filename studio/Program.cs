@@ -78,7 +78,7 @@ internal sealed class Studio : Form
         var export=Row(4);
         export.Controls.AddRange([consent,new Label {Text="Nghỉ (ms)",AutoSize=true},pause]);
         Add(export,"Xuất WAV + SRT",async () => {
-            using var d=new SaveFileDialog {Filter="Âm thanh|*.wav", FileName="Ban-thu.wav"};
+            using var d=new SaveFileDialog {Filter="Âm thanh|*.wav", FileName="Ban-thu-"+DateTime.Now.ToString("yyyyMMdd-HHmmss")+".wav"};
             if(d.ShowDialog()!=DialogResult.OK) return;
             var voices=roles.Select(b => b.SelectedItem is Voice v ? new {id=v.Id, @ref=v.Ref} : null).ToArray();
             last=await Call<string>(new {op="render",voices,text=script.Text,gap=(int)pause.Value,consent=consent.Checked,output=d.FileName});

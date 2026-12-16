@@ -35,3 +35,33 @@ if "--real" in sys.argv:
         assert sf.info(str(out)).samplerate==48000 and b"AI-generated" in out.read_bytes()
         assert out.with_suffix(".srt").read_text(encoding="utf8").count("-->")==2
         print("CPU INT8 / WAV / SRT OK")
+        if "--extended" in sys.argv:
+            from pypdf import PdfWriter
+            from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
+            pdf=PdfWriter()
+            page=pdf.add_blank_page(width=600,height=800)
+            font=DictionaryObject({NameObject("/Type"):NameObject("/Font"),
+                NameObject("/Subtype"):NameObject("/Type1"),NameObject("/BaseFont"):NameObject("/Helvetica")})
+            page[NameObject("/Resources")]=DictionaryObject({NameObject("/Font"):
+                DictionaryObject({NameObject("/F1"):font})})
+            stream=DecodedStreamObject()
+            stream.set_data(b"BT /F1 12 Tf 50 700 Td (Xin chao) Tj ET")
+            page[NameObject("/Contents")]=stream
+            pdf.write(str(Path(d)/"demo.pdf"))
+            assert "Xin chao" in w.document(Path(d)/"demo.pdf")
+            print("PDF OK")
+            import numpy as np
+            samples,sr=sf.read(str(out))
+            ref=Path(d)/"ref.wav"
+            sf.write(str(ref),np.resize(samples,4*sr),sr)
+            clone=Path(d)/"clone.wav"
+            task=dict(text="Đây là bản thử âm thanh.",voices=[{"ref":str(ref)}],gap=0,output=str(clone))
+            try:
+                w.render(task,model)
+            except ValueError as exc:
+                assert "xác nhận" in str(exc)
+            else:
+                raise AssertionError("consent missing")
+            w.render(dict(task,consent=True),model)
+            assert sf.info(str(clone)).frames > 4800
+            print("Synthetic reference OK")

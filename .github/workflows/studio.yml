@@ -38,17 +38,24 @@ jobs:
           Copy-Item scripts/fetch_models.py dist/scripts
           Copy-Item apps/runtime_paths.py,apps/model_catalog.py dist/apps
           Get-ChildItem dist -Recurse -File | Measure-Object Length -Sum
-      - uses: actions/upload-artifact@v4
-        with:
-          name: PhongThuAm-win-x64
-          path: dist/
       - name: Test real ONNX inference
         working-directory: dist/studio
         shell: pwsh
         run: |
-          python -m pip install --only-binary=:all: -r requirements.txt
+          python -m venv env
+          ./env/Scripts/python.exe -m pip install --only-binary=:all: -r requirements.txt
           if ($LASTEXITCODE) { exit 1 }
           $env:HF_HOME = "$PWD/models"
-          python -X utf8 ../scripts/fetch_models.py
+          ./env/Scripts/python.exe -X utf8 ../scripts/fetch_models.py
           if ($LASTEXITCODE) { exit 1 }
-          python -I -X utf8 test.py --real
+          ./env/Scripts/python.exe -I -X utf8 test.py --real --extended
+
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem ../ -Recurse -File | Measure-Object Length -Sum
+          Remove-Item env,models -Recurse -Force
+          Get-ChildItem ../ -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+          Get-FileHash PhongThuAm.exe,mixer.dll | ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhongThuAm-win-x64
+          path: dist/

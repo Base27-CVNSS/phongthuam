@@ -1,6 +1,10 @@
 @echo off
+chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
+type ..\DIEU-KHOAN.md
+choice /C YN /M "Dong y dieu khoan su dung (Y/N)"
+if errorlevel 2 exit /b 1
 py -3.12 -m venv env || goto fail
 env\Scripts\python -m pip install --only-binary=:all: -r requirements.txt || goto fail
 set "HF_HOME=%CD%\models"
