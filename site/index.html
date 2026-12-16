@@ -65,7 +65,7 @@
 <div class="columns">
 <article><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM18 3v9h8M11 17h10m-10 5h7"/></svg><h3>Đọc văn bản và PDF</h3><p>Mở TXT hoặc PDF có lớp chữ, chỉnh lại từng dòng trước khi đọc. Tài liệu quét từ ảnh cần nhận dạng chữ trước.</p></article>
 <article><svg viewBox="0 0 32 32"><rect x="11" y="2" width="10" height="18" rx="5"/><path d="M6 14a10 10 0 0 0 20 0M16 24v6m-6 0h12"/></svg><h3>Podcast đến 4 vai</h3><p>Gán một giọng cho mỗi nhân vật bằng ký hiệu @1 đến @4. Chỉnh khoảng nghỉ rồi xuất tệp WAV kèm phụ đề SRT.</p></article>
-<article><svg viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-20v12m6-17v22m6-14v6"/></svg><h3>Nhân bản giọng</h3><p>Dùng mẫu WAV dài 3–8 giây, một người nói trong không gian yên tĩnh. Chỉ sử dụng giọng khi đã được cho phép.</p></article></div>
+<article><svg viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-20v12m6-17v22m6-14v6"/></svg><h3>Nhân bản giọng</h3><p>Xác nhận quyền sử dụng rồi thu micro hoặc mở WAV, MP3, M4A dài 3–8 giây. Hồ sơ giọng và cam kết được lưu trên máy.</p></article></div>
 </section>
 <section class="band" id="cai-dat"><div class="wrap split">
 <div class="download"><div class="eyebrow">Windows x64 · Bản thử nghiệm APP_VERSION</div><h2>Tải về và cài đặt</h2>
@@ -76,12 +76,12 @@
 <div class="steps">
 <ol>
 <li><h3>Tải bộ cài</h3><p>Dùng Windows 10 (1903 trở lên) hoặc Windows 11 x64 có .NET Framework 4.8. Bộ cài kèm Python và mô hình tiếng Việt. Dữ liệu sau cài đặt chiếm khoảng PAYLOAD_SIZE MiB. Chừa thêm dung lượng cho bộ cài và bản thu.</p></li>
-<li><h3>Cài cho tài khoản hiện tại</h3><p>Chỉ tiếp tục khi không có cảnh báo và mã SHA-256 khớp. Mở <code>PhongThuAm-Setup-x64.exe</code>, đọc điều khoản rồi chọn <b>Install</b>. Không cần cài thêm phần mềm.</p></li>
-<li><h3>Mở và thu âm</h3><p>Giữ tùy chọn <b>Mở Phòng thu âm Việt</b> rồi chọn <b>Finish</b>. Chọn giọng, nhập văn bản và bấm <b>Xuất WAV + SRT</b>. Lần sau mở từ màn hình nền.</p></li>
+<li><h3>Cài cho tài khoản hiện tại</h3><p>Chỉ tiếp tục khi không có cảnh báo và mã SHA-256 khớp. Mở <code>PhongThuAm-Setup-x64.exe</code>, đọc <a href="dieu-khoan.txt">điều khoản 1.4</a>, chọn <b>Tôi đồng ý</b> nếu chấp thuận và bấm <b>Cài đặt</b>. Không cần cài thêm phần mềm.</p></li>
+<li><h3>Mở và thu âm</h3><p>Giữ tùy chọn <b>Mở Phòng thu âm Việt</b> rồi chọn <b>Hoàn tất</b>. Chọn giọng, nhập văn bản và bấm <b>Tạo giọng đọc</b>. Lần sau mở từ màn hình nền.</p></li>
 </ol></div></div></section>
 <section class="wrap block split" id="hoi-dap"><h2>Hỏi đáp</h2><div class="faq">
 <details><summary>Có cần card đồ họa rời không?</summary><p>Không. Bản Windows dùng VieNeu Turbo INT8 qua ONNX Runtime trên CPU. Tốc độ đọc phụ thuộc vào bộ xử lý của máy.</p></details>
-<details><summary>Văn bản và giọng mẫu được xử lý ở đâu?</summary><p>Ứng dụng xử lý trên máy sau khi cài xong mô hình. Trang này chỉ phát ba đoạn thu sẵn bằng AI, không yêu cầu tải giọng cá nhân lên.</p></details>
+<details><summary>Văn bản và giọng mẫu được xử lý ở đâu?</summary><p>Ứng dụng xử lý trên máy. Mục Của tôi lưu đặc trưng giọng và cam kết. Xóa giọng sẽ xóa cả hai, giữ nguyên bản thu đã xuất. Trang này chỉ phát ba đoạn thu sẵn bằng AI, không yêu cầu tải giọng cá nhân lên.</p></details>
 <details><summary>Viết kịch bản hai người như thế nào?</summary><p>Mỗi lượt nói nằm trên một dòng. Bắt đầu bằng mã vai, sau đó thêm một dấu cách và lời thoại.</p><blockquote>@1 Cuối tuần này, mình đi đâu nhỉ?<br>@2 Về Bến Tre nhé!</blockquote></details>
 <details><summary>Vì sao vẫn có cảnh báo bảo mật?</summary><p>Bộ cài thử nghiệm chưa ký số. Kết quả quét tự động không bảo đảm tệp an toàn trên mọi máy. Nếu Chrome hoặc Windows chặn, hãy giữ nguyên bảo vệ và không chạy tệp. <a href="https://support.google.com/chrome/answer/6261569?hl=vi">Hướng dẫn của Google</a>.</p></details>
 </div></section></main>

@@ -65,3 +65,24 @@ if "--real" in sys.argv:
             w.render(dict(task,consent=True),model)
             assert sf.info(str(clone)).frames > 4800
             print("Synthetic reference OK")
+
+            w.LIB=Path(d)/"library"
+            req=dict(name="Mẫu thử",source="Micro",sample=str(ref),version=w.TERMS,pledge=w.PLEDGE)
+            for denied in [dict(consent=False),dict(consent=True,version="0"),dict(consent=True,pledge="")]:
+                try:
+                    w.enroll({**req, **denied},model)
+                except ValueError:
+                    continue
+                raise AssertionError("Missing gate")
+            assert not w.LIB.exists()
+            key=w.enroll(dict(req,consent=True),model)
+            auth=w.read_voice(key)["authorization"]
+            assert auth["source"]=="Micro" and auth["time"] and auth["version"]=="1.4" and auth["pledge"]==w.PLEDGE
+            assert str(ref) not in w.profile(key).read_text(encoding="utf-8")
+            ref.unlink()
+            assert any(v[1]==key for v in w.voice_list(model))
+            custom=Path(d)/"profile.wav"
+            w.render(dict(task,voices=[dict(id=key)],output=str(custom),speed=1.1),model)
+            assert sf.info(str(custom)).frames>4800
+            assert w.run(dict(op="delete",id=key)) and not list(w.LIB.iterdir())
+            print("Consent, local embedding, reuse without original audio and deletion OK")

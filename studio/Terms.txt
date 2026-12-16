@@ -1,0 +1,64 @@
+﻿PHÒNG THU ÂM VIỆT - LONG NGO (BẢN THỬ NGHIỆM)
+
+ĐIỀU KHOẢN SỬ DỤNG
+Phiên bản điều khoản 1.4 · 16/12/2026
+
+Khi bấm “Tôi đồng ý” lúc cài đặt hoặc mở ứng dụng, bạn xác nhận đã đọc, hiểu và chấp nhận các điều khoản dưới đây. Nếu không đồng ý, vui lòng không sử dụng ứng dụng.
+
+1. Ứng dụng và dữ liệu của bạn
+
+Đây là phần mềm miễn phí, mã nguồn mở, chuyển văn bản thành giọng nói. Phần mã kế thừa của CIT Voice Studio và VieNeu-TTS giữ giấy phép Apache-2.0. Mã mới của Long Ngo trong thư mục studio dùng giấy phép MIT. Các thành phần và mô hình bên thứ ba thuộc về tác giả của chúng và tuân theo giấy phép tương ứng.
+
+Đây là ứng dụng độc lập, không phải sản phẩm chính thức của CIT Voice Studio, VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone hay Kokoro. Bản Windows này dùng VieNeu Turbo INT8 và MOSS trên CPU.
+
+Ứng dụng xử lý hoàn toàn trên máy tính của bạn. Ứng dụng không thu thập hoặc gửi văn bản, âm thanh hay thông tin cá nhân cho tác giả. Tác giả không nhận, không xem và không kiểm soát nội dung bạn tạo ra. Bạn tự quản lý dữ liệu giọng, bản thu và các tệp lưu trên máy.
+
+2. Nhân bản giọng nói
+
+Bạn chỉ được nhân bản giọng của mình hoặc giọng đã được chủ giọng cho phép nhân bản và sử dụng. Bạn phải có quyền hợp pháp sử dụng bản ghi âm, kể cả quyền liên quan của các bên khác nếu có. Có tệp âm thanh hoặc bản ghi công khai không đồng nghĩa có quyền nhân bản giọng.
+
+Ứng dụng hỗ trợ thu micro hoặc nhập tệp MP3, WAV, M4A mà Windows giải mã được. Trước khi lưu mỗi giọng, bạn phải xác nhận cam kết quyền sử dụng bằng ô ở đầu mục Nhân bản giọng. Khi chưa tích, các bước chọn mẫu, thu âm, nghe thử và lưu giọng vẫn hiện nhưng bị làm mờ và không thao tác được.
+
+Phạm vi sử dụng phải phù hợp với sự cho phép của chủ giọng. Nếu dùng giọng người khác, hãy giữ lại tin nhắn, email hoặc văn bản cho phép nhân bản giọng và nêu rõ mục đích sử dụng. Bạn tự giữ các thông tin này, không cần gửi cho tác giả ứng dụng.
+
+Với micro, bạn đọc nội dung bất kỳ bằng giọng tự nhiên khoảng 3–8 giây. Không cần đọc câu cam kết. Thu micro và nhập tệp âm thanh đều dùng cùng ô xác nhận quyền sử dụng. Cả hai cách không xác minh danh tính hay chứng minh quyền sở hữu giọng.
+
+Nội dung cam kết, thời điểm, nguồn mẫu và phiên bản điều khoản được lưu cùng dữ liệu giọng trên máy, không gửi cho tác giả. Xóa giọng trong ứng dụng sẽ xóa cam kết đi kèm. Ứng dụng không tự động lưu bản sao tệp âm thanh gốc vào thư viện. Bản ghi tạm dùng để xử lý được dọn sau thao tác. Dữ liệu đặc trưng giọng có thể tái tạo giọng nói, hãy giữ riêng tư. Cam kết cục bộ không phải chứng nhận cấp phép của tác giả ứng dụng.
+
+Khi chủ giọng rút lại sự cho phép, bạn phải ngừng các cách sử dụng không còn được phép và xóa giọng hoặc dữ liệu liên quan theo thỏa thuận và quy định pháp luật áp dụng. Xóa hồ sơ giọng không xóa các bản thu bạn đã xuất.
+
+3. Bản quyền nội dung
+
+Văn bản bạn đưa vào để đọc như sách, truyện, báo, tạp chí, bài giảng, kịch bản phải là nội dung do bạn sở hữu, đã được tác giả hoặc chủ sở hữu cho phép, hoặc không còn được bảo hộ quyền tác giả.
+
+Không được đọc lại sách, truyện, báo có bản quyền để làm sách nói, đăng lên mạng, bán hay kinh doanh khi chưa được phép của tác giả hoặc nhà xuất bản.
+
+Bạn tự chịu trách nhiệm nếu nội dung tạo ra xâm phạm quyền tác giả hoặc quyền liên quan của người khác.
+
+4. Hành vi bị cấm
+
+Không dùng ứng dụng để mạo danh, lừa đảo, giả mạo cuộc gọi, tạo hoặc lan truyền tin giả, xúc phạm, quấy rối người khác, tạo nội dung khiêu dâm, bạo lực, vượt qua hệ thống xác thực bằng giọng nói hoặc cho bất kỳ mục đích nào trái pháp luật.
+
+Bản CPU này không tích hợp Supertonic 3. Khi dùng riêng mô hình Supertonic 3 của Supertone, bạn còn phải tuân theo các điều cấm trong giấy phép OpenRAIL-M của mô hình, bao gồm không mạo danh người khác khi chưa được đồng ý, không đưa lời khuyên y tế, không dùng để tự động ra quyết định ảnh hưởng tới quyền lợi hợp pháp của người khác, không phân biệt đối xử hay khai thác người yếu thế.
+
+5. Ghi nhãn nội dung do AI tạo ra
+
+Tệp âm thanh xuất ra có ghi chú “AI-generated” trong phần thông tin của tệp. Không được xóa ghi chú này. Khi đăng tải công khai, bạn phải ghi rõ “Giọng đọc được tạo bằng AI”.
+
+6. Trách nhiệm
+
+Bạn tự chịu toàn bộ trách nhiệm về nội dung mình tạo ra và cách sử dụng nội dung đó, ví dụ lồng tiếng video, podcast, sách nói, kể cả khi cho phần mềm khác gọi API trên máy bạn. Bản Windows này không mở máy chủ API.
+
+Ứng dụng được cung cấp miễn phí và “nguyên trạng”, không kèm bất kỳ bảo đảm nào. Trong phạm vi pháp luật cho phép, Long Ngo, tác giả CIT Voice Studio và tác giả các mô hình VieNeu-TTS, Blaze AI, ZeroWeight AI, Supertone, Kokoro không chịu trách nhiệm về nội dung bạn tạo ra, về các vấn đề pháp lý hay thiệt hại phát sinh từ việc sử dụng ứng dụng.
+
+Các giới hạn trách nhiệm trên không loại trừ nghĩa vụ hoặc trách nhiệm bắt buộc theo pháp luật của tác giả ứng dụng hoặc của bất kỳ bên nào có liên quan.
+
+7. Điều khoản chung
+
+Bạn được sử dụng ứng dụng miễn phí cho mục đích cá nhân và thương mại trong khuôn khổ các điều khoản này. Các quyền đối với mã nguồn và thành phần bên thứ ba tuân theo giấy phép tương ứng. Khi điều khoản được cập nhật, ứng dụng hoặc trình cài đặt sẽ đề nghị bạn đồng ý lại.
+
+Thông tin và báo lỗi bản Long Ngo
+https://github.com/Base27-CVNSS/phongthuam
+
+Quyền riêng tư, giấy phép thành phần bên thứ ba và báo lỗi dự án gốc
+https://github.com/Cuongyd196/cit-voice-studio

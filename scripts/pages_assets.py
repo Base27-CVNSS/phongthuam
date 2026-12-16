@@ -76,6 +76,7 @@ def restore():
 
 
 def publish():
+    shutil.copyfile("studio/Terms.txt", SITE/"dieu-khoan.txt")
     info = json.loads(Path("build-info.json").read_text(encoding="utf-8-sig"))
     info["hashes"] = {name:digest(SITE/name) for name in (EXE,*MEDIA)}
     checksum = info["hashes"][EXE]

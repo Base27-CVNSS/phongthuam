@@ -8,7 +8,8 @@ dotnet build studio/Studio.csproj -p:UseInboxFramework=true -c Release -o "$dir"
 Copy-Item studio/mixer.dll,studio/worker.py,studio/LICENSE,studio/requirements.txt $dir
 Copy-Item LICENSE,NOTICE,THIRD-PARTY-NOTICES.md,DIEU-KHOAN.md bundle
 Copy-Item src bundle -Recurse
-Set-Content bundle/Terms.txt -Encoding utf8BOM -Value ("Phòng thu âm Việt - Long Ngo. Bản CPU chỉ dùng VieNeu Turbo, không kèm các mô hình tùy chọn của CIT." + [Environment]::NewLine + (Get-Content DIEU-KHOAN.md -Raw))
+Copy-Item studio/Terms.txt bundle/Terms.txt
+if (!(Test-Path "$dir\Terms.txt")) { throw 'Terms missing' }
 # Only materialize the selected HF snapshots. No external links or login state.
 python -c "import shutil; shutil.copytree('studio/models/hub','bundle/studio/models/hub',ignore=shutil.ignore_patterns('blobs','.locks','.no_exist'))"
 Invoke-WebRequest 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip' -OutFile embed.zip
@@ -45,6 +46,8 @@ try {
   & .\runtime\python.exe -I -B -X utf8 test.py --real --extended
   $smoke = Start-Process .\PhongThuAm.exe -ArgumentList '--check-voices' -PassThru
   if (!$smoke.WaitForExit(150000) -or $smoke.ExitCode -ne 0) { Get-Content "$env:TEMP\studio-check.txt" -ErrorAction SilentlyContinue; throw 'WinForms voice list check failed' }
+  New-Item -Type Directory -Force "$env:GITHUB_WORKSPACE\ui-review" | Out-Null
+  Copy-Item "$env:TEMP\studio-screen.png","$env:TEMP\consent-screen.png" "$env:GITHUB_WORKSPACE\ui-review"
   Write-Host 'Installed WinForms + bundled engine OK'
 } finally {
   Pop-Location

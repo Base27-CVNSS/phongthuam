@@ -2,7 +2,7 @@
 
 Bản thử nghiệm cho Windows x64 chạy trên CPU với VieNeu Turbo INT8. Giao diện WinForms hỗ trợ đọc văn bản, PDF có lớp chữ, podcast tối đa 4 vai và giọng mẫu WAV có xác nhận quyền sử dụng. Bản thu xuất ra WAV mono 48 kHz kèm phụ đề SRT.
 
-**[Bộ cài Windows x64 ngoại tuyến](https://base27-cvnss.github.io/phongthuam/#cai-dat)** · [Hướng dẫn](studio/README.md) · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/pages.yml?query=branch%3Amain)
+[Điều khoản Phòng thu âm Việt 1.4](studio/Terms.txt) · **[Bộ cài Windows x64 ngoại tuyến](https://base27-cvnss.github.io/phongthuam/#cai-dat)** · [Hướng dẫn](studio/README.md) · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/pages.yml?query=branch%3Amain)
 
 > [!WARNING]
 > **Đang xác minh cảnh báo tải xuống trên Windows.** Đã có báo cáo Chrome chặn gói PhongThuAm-win-x64. Nếu bị cảnh báo, hãy dừng cài đặt. Không khôi phục tệp bị cách ly, thêm ngoại lệ hay tắt bảo vệ. Bản thử nghiệm chưa ký số.
@@ -17,7 +17,7 @@ Nếu thấy “Đã phát hiện thấy vi-rút”, hãy mở **Bảo mật Win
 
 Kết quả này chưa xác định nguyên nhân Chrome chặn. Chưa có mã phát hiện từ máy gặp sự cố hoặc kết luận của Google hay Microsoft. Các mô hình và phụ thuộc tải khi cài đặt nằm ngoài phạm vi quét ZIP.
 
-Mã mới trong [studio](studio/LICENSE) dùng giấy phép MIT. Mã kế thừa của CIT Voice Studio và VieNeu giữ [Apache 2.0](LICENSE). Xem [thông báo bên thứ ba](THIRD-PARTY-NOTICES.md) và [điều khoản sử dụng](DIEU-KHOAN.md).
+Mã mới trong [studio](studio/LICENSE) dùng giấy phép MIT. Mã kế thừa của CIT Voice Studio và VieNeu giữ [Apache 2.0](LICENSE). Xem [thông báo bên thứ ba](THIRD-PARTY-NOTICES.md) và [điều khoản dự án gốc](DIEU-KHOAN.md).
 
 ## Tài liệu dự án gốc
 

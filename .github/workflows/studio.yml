@@ -68,9 +68,9 @@ jobs:
           Get-ChildItem ../ -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
           $files = Get-ChildItem .. -File -Recurse | Sort-Object FullName
           $bins = $files | Where-Object Extension -In '.exe','.dll'
-          if ($bins.Count -ne 3) { throw "Unexpected binary count" }
+          if ($bins.Count -ne 6) { throw "Unexpected binary count" }
           foreach ($bin in $bins) {
-            if ($bin.Name -notin 'PhongThuAm.exe','PhongThuAm.dll','mixer.dll') { throw $bin.Name }
+            if ($bin.Name -notin 'PhongThuAm.exe','PhongThuAm.dll','mixer.dll','NAudio.WinMM.dll','NAudio.Core.dll','NAudio.Wasapi.dll') { throw $bin.Name }
             $sig = Get-AuthenticodeSignature -FilePath $bin.FullName
             "$($bin.Name) Authenticode = $($sig.Status)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
             if ($sig.Status -notin 'Valid','NotSigned') { throw $sig.Status }

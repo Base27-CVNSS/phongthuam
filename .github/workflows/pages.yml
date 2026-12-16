@@ -60,6 +60,11 @@ jobs:
           git restore --source=HEAD -- site/index.html
           $size = [Math]::Round((Get-ChildItem bundle -Recurse -File | Measure-Object Length -Sum).Sum / 1MB, 2)
           @{source=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; disk=$size} | ConvertTo-Json | Set-Content build-info.json -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        if: steps.assets.outputs.reused != 'true'
+        with:
+          name: studio-windows-ui
+          path: ui-review/*.png
       - run: python scripts/pages_assets.py publish
       - uses: actions/upload-artifact@v4
         if: steps.assets.outputs.reused != 'true'
