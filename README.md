@@ -4,11 +4,18 @@ Bản thử nghiệm cho Windows x64 chạy trên CPU với VieNeu Turbo INT8. G
 
 **[Hướng dẫn cài đặt](studio/README.md)** · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/studio.yml?query=branch%3Amain)
 
-**Nếu Chrome chặn tải xuống, hãy dừng tải và [xem hướng dẫn kiểm tra](studio/README.md#khi-chrome-chặn-tải-xuống).**
+> [!WARNING]
+> **Đang xác minh cảnh báo tải xuống trên Windows.** Đã có báo cáo Chrome chặn gói PhongThuAm-win-x64. Tạm dừng cài đặt. Không khôi phục tệp bị cách ly, thêm ngoại lệ hay tắt bảo vệ. Bản thử nghiệm chưa ký số.
 
-1. Mở lần chạy thành công mới nhất của **Studio Windows CPU** trên nhánh `main`. Tải **PhongThuAm-win-x64** trong mục **Artifacts** khi đã đăng nhập GitHub.
-2. Chuẩn bị Python 3.12 x64 có trình khởi chạy `py` và .NET Desktop Runtime 8 x64. Giải nén toàn bộ gói rồi chạy `studio/setup.cmd` khi có Internet để tải mô hình và phụ thuộc.
-3. Mở `studio/PhongThuAm.exe` cho những lần tiếp theo.
+Nếu thấy “Đã phát hiện thấy vi-rút”, hãy mở **Bảo mật Windows → Lịch sử bảo vệ** và tìm sự kiện cùng thời điểm tải. Nếu dùng phần mềm chống vi-rút khác, kiểm tra nhật ký của phần mềm đó. Ghi lại thông báo chính xác, tên mối đe dọa nếu có và tên tệp bị ảnh hưởng. Che tên tài khoản và đường dẫn riêng tư khi chia sẻ. Không gửi mẫu giọng, tài liệu hoặc tệp thực thi.
+
+[Hướng dẫn của Google](https://support.google.com/chrome/answer/2898334?hl=vi) · [Lịch sử bảo vệ của Microsoft](https://support.microsoft.com/vi-vn/windows/security/windows-security/protection-history-in-the-windows-security-app) · [Quy trình kiểm tra ZIP](studio/README.md#khi-chrome-chặn-tải-xuống)
+
+### Kiểm tra ngày 16/12/2026
+
+[Nhật ký kiểm tra](https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349) ghi nhận SHA-256 khớp với GitHub cho gói từ lần chạy 49734106545 và gói dựng lại từ f1e1ede. ClamAV 1.5.5 quét hai ZIP cùng nội dung giải nén, báo 118 tệp đã quét, 0 tệp phát hiện nhiễm. Cả ba tệp thực thi và thư viện của bản dựng lại đều chưa ký Authenticode.
+
+Kết quả này chưa xác định nguyên nhân Chrome chặn. Chưa có mã phát hiện từ máy gặp sự cố hoặc kết luận của Google hay Microsoft. Các mô hình và phụ thuộc tải khi cài đặt nằm ngoài phạm vi quét ZIP.
 
 Mã mới trong [studio](studio/LICENSE) dùng giấy phép MIT. Mã kế thừa của CIT Voice Studio và VieNeu giữ [Apache 2.0](LICENSE). Xem [thông báo bên thứ ba](THIRD-PARTY-NOTICES.md) và [điều khoản sử dụng](DIEU-KHOAN.md).
 
