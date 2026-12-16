@@ -2,12 +2,19 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(UseInboxFramework)' == 'true'">net48</TargetFramework>
+    <LangVersion>12</LangVersion>
     <UseWindowsForms>true</UseWindowsForms>
-    <ImplicitUsings>enable</ImplicitUsings>
+    <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>studio.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>vi</SatelliteResourceLanguages>
     <Authors>Long Ngo</Authors>
     <AssemblyName>PhongThuAm</AssemblyName>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
+  <ItemGroup Condition="'$(UseInboxFramework)' == 'true'">
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
 </Project>

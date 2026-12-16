@@ -14,7 +14,7 @@ Nếu mã khác nhau, hãy xóa tệp. Mã trùng chỉ xác nhận nội dung k
 
 ## Chạy trên PC
 
-1. Tải bộ cài Windows x64 trực tiếp từ trang dự án. Bộ cài chứa sẵn .NET, Python, các thư viện và mô hình. Không cần tài khoản, không yêu cầu cài công cụ lập trình.
+1. Tải bộ cài Windows x64 trực tiếp từ trang dự án. Dùng Windows 10 từ 1903 hoặc Windows 11 x64, với .NET Framework 4.8 tích hợp. Bộ cài chứa sẵn Python, thư viện và mô hình. Không cần tài khoản, không yêu cầu cài công cụ lập trình.
 2. Chỉ tiếp tục khi không có cảnh báo và đã kiểm tra tệp. Đọc điều khoản, chọn Install. Giữ tùy chọn mở ứng dụng rồi bấm Finish. Lần sau dùng biểu tượng trên màn hình hoặc menu Start. Gỡ qua mục ứng dụng đã cài của Windows.
 3. Chọn giọng cho từng vai. Dòng không có tiền tố dùng vai 1. Muốn nhân bản, chọn WAV 3–8 giây sạch, một người nói, xác nhận quyền sử dụng. Chỉ dùng giọng đã được cho phép. Mẫu không được lưu vào hồ sơ giọng.
 4. Nhập văn bản hoặc mở PDF có lớp chữ, kiểm tra dấu và thứ tự cột. Mỗi dòng tạo một lượt. Chọn tên tệp mới để xuất WAV mono PCM16 48 kHz có nhãn AI kèm SRT. Mốc thời gian theo lượt, đoạn quá dài sẽ được chia nhỏ.

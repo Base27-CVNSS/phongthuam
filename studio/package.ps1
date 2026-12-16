@@ -4,7 +4,7 @@ $PSNativeCommandUseErrorActionPreference = $true
 $dir = "$PWD\bundle\studio"
 $runtime = "$dir\runtime"
 New-Item -ItemType Directory -Force $dir | Out-Null
-dotnet publish studio/Studio.csproj -r win-x64 -c Release --self-contained true -o "$dir" -p:DebugType=None -p:DebugSymbols=false
+dotnet build studio/Studio.csproj -p:UseInboxFramework=true -c Release -o "$dir" -p:DebugType=None -p:DebugSymbols=false
 Copy-Item studio/mixer.dll,studio/worker.py,studio/LICENSE,studio/requirements.txt $dir
 Copy-Item LICENSE,NOTICE,THIRD-PARTY-NOTICES.md,DIEU-KHOAN.md bundle
 Copy-Item src bundle -Recurse
@@ -32,6 +32,9 @@ $install = Start-Process $installer.FullName -ArgumentList "/VERYSILENT /SUPPRES
 if ($install.ExitCode -ne 0) { throw "Setup failed: $($install.ExitCode)" }
 $installed = "$dest\studio"
 Copy-Item studio\test.py $installed
+if (!(Test-Path (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Phòng thu âm Việt.lnk'))) { throw 'Desktop shortcut missing' }
+if (!(Test-Path (Join-Path ([Environment]::GetFolderPath('Programs')) 'Phòng thu âm Việt.lnk'))) { throw 'Start shortcut missing' }
+Write-Host 'Start + Desktop shortcuts OK'
 $oldPath = $env:PATH
 try {
   $env:PATH = "$env:WINDIR\System32;$env:WINDIR"
@@ -41,7 +44,7 @@ try {
   Push-Location $installed
   & .\runtime\python.exe -I -B -X utf8 test.py --real --extended
   $smoke = Start-Process .\PhongThuAm.exe -ArgumentList '--check-voices' -PassThru
-  if (!$smoke.WaitForExit(90000) -or $smoke.ExitCode -ne 0) { Get-Content "$env:TEMP\studio-check.txt" -ErrorAction SilentlyContinue; throw 'WinForms voice list check failed' }
+  if (!$smoke.WaitForExit(150000) -or $smoke.ExitCode -ne 0) { Get-Content "$env:TEMP\studio-check.txt" -ErrorAction SilentlyContinue; throw 'WinForms voice list check failed' }
   Write-Host 'Installed WinForms + bundled engine OK'
 } finally {
   Pop-Location
@@ -49,7 +52,7 @@ try {
 }
 $hash = (Get-FileHash $installer.FullName).Hash.ToLower()
 $size = [Math]::Ceiling($installer.Length / 1MB)
-$disk = [Math]::Ceiling((Get-ChildItem bundle -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB)
+$disk = [Math]::Round((Get-ChildItem bundle -Recurse -File | Measure-Object -Property Length -Sum).Sum / 1MB, 2)
 "SHA-256 $hash | Installer $size MiB | Installed payload $disk MiB" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
 "$hash  $($installer.Name)" | Set-Content site/SHA256.txt -Encoding ascii
 $html = (Get-Content site/index.html -Raw).Replace('INSTALLER_HASH',$hash).Replace('INSTALLER_SIZE',"$size").Replace('PAYLOAD_SIZE',"$disk").Replace('BUILD_RUN',$env:GITHUB_RUN_ID)

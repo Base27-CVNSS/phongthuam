@@ -1,7 +1,9 @@
 ﻿[Setup]
 AppId=LongNgo.PhongThuAmViet.CPU
 AppName=Phòng thu âm Việt
-AppVersion=0.2.0
+AppVersion=0.2.1
+MinVersion=10.0.18362
+SetupIconFile=studio.ico
 AppPublisher=Long Ngo
 AppPublisherURL=https://base27-cvnss.github.io/phongthuam/
 DefaultDirName={localappdata}\Programs\PhongThuAmViet

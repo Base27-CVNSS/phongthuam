@@ -1,18 +1,41 @@
 using System.Diagnostics;
 using System.Text;
+using System;
+using System.IO;
+using System.Linq;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Threading.Tasks;
+#if NETFRAMEWORK
+using System.Web.Script.Serialization;
+#else
 using System.Text.Json;
+#endif
 
 internal sealed class Studio : Form
 {
     [STAThread]
     static void Main(string[] args) {
+#if NETFRAMEWORK
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+#else
         ApplicationConfiguration.Initialize();
+#endif
         using var studio = new Studio();
-        if (args is ["--check-voices"]) {
+        if (args.Length == 1 && args[0] == "--check-voices") {
             studio.Load += async (_,_) => {
                 try {
                     var list = await studio.Call<string[][]>(new {op="voices"});
-                    Environment.ExitCode = list.Length > 0 ? 0 : 1;
+                    if(list.Length==0) throw new Exception("No voices");
+                    var path = Path.Combine(Path.GetTempPath(),Guid.NewGuid()+".wav");
+                    var result = await studio.Call<string>(new {op="render",voices=new[]{ new {id=list[0][1]} },
+                        text="Xin chào Việt Nam.",gap=200,consent=false,output=path});
+                    if(!File.Exists(result) || new FileInfo(result).Length < 5000)
+                        throw new Exception("No WAV");
+                    File.Delete(result);
+                    File.Delete(Path.ChangeExtension(result,".srt"));
+                    Environment.ExitCode = 0;
                 } catch (Exception ex) {
                     File.WriteAllText(Path.Combine(Path.GetTempPath(),"studio-check.txt"),ex.ToString());
                     Environment.ExitCode = 1;
@@ -23,12 +46,17 @@ internal sealed class Studio : Form
         Application.Run(studio);
     }
 
-    record Voice(string Label, string? Id, string? Ref) {
+    sealed class Voice {
+        public readonly string Label;
+        public readonly string? Id, Ref;
+        public Voice(string label,string? id,string? reference) {
+            Label=label; Id=id; Ref=reference;
+        }
         public override string ToString() => Label;
     }
     readonly TextBox script = new() {
         Multiline=true, AcceptsReturn=true, ScrollBars=ScrollBars.Vertical, Dock=DockStyle.Fill,
-        MaxLength=500000, Font=new Font("Segoe UI", 13), PlaceholderText="Nhập văn bản hoặc mở PDF. Mỗi dòng là một lượt đọc."
+        MaxLength=500000, Font=new Font("Segoe UI", 13)
     };
     readonly ComboBox[] roles = new ComboBox[4];
     readonly Label status = new() { AutoSize=true, Text="Đang nạp giọng…" };
@@ -41,6 +69,7 @@ internal sealed class Studio : Form
     string? last;
 
     public Studio() {
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Text="Phòng thu âm tiếng Việt   •   Long Ngo";
         Font=new Font("Segoe UI", 10);
         BackColor=Color.FromArgb(241,245,249);
@@ -126,7 +155,7 @@ internal sealed class Studio : Form
         row.Controls.Add(b);
     }
     void Stop(){
-        try { if(active is {HasExited:false}) active.Kill(true); }
+        try { if(active is {HasExited:false}) active.Kill(); }
         catch(InvalidOperationException) { }
     }
     async Task Busy(Func<Task> action) {
@@ -148,22 +177,29 @@ internal sealed class Studio : Form
         var start=new ProcessStartInfo(File.Exists(runtime) ? runtime : Path.Combine(root,"env","Scripts","python.exe")) {
             WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,
             RedirectStandardOutput=true,RedirectStandardError=true,StandardErrorEncoding=Encoding.UTF8,
-            StandardInputEncoding=new UTF8Encoding(false)
+            StandardOutputEncoding=Encoding.UTF8,
+            Arguments="-I -B -X utf8 worker.py"
         };
-        start.ArgumentList.Add("-I");
-        start.ArgumentList.Add("-X");
-        start.ArgumentList.Add("utf8");
-        start.ArgumentList.Add(Path.Combine(root,"worker.py"));
         using var proc=Process.Start(start) ?? throw new Exception("Không chạy được lõi giọng nói.");
         active=proc;
         cancel.Enabled=true;
         var output=proc.StandardOutput.ReadToEndAsync();
         var errors=proc.StandardError.ReadToEndAsync();
-        await proc.StandardInput.WriteAsync(JsonSerializer.Serialize(payload));
+#if NETFRAMEWORK
+        var json = new JavaScriptSerializer { MaxJsonLength = 8_000_000 };
+        byte[] request=Encoding.UTF8.GetBytes(json.Serialize(payload));
+#else
+        byte[] request=JsonSerializer.SerializeToUtf8Bytes(payload);
+#endif
+        await proc.StandardInput.BaseStream.WriteAsync(request,0,request.Length);
         proc.StandardInput.Close();
-        await proc.WaitForExitAsync();
+        await Task.Run(() => proc.WaitForExit());
         var err=(await errors).Trim();
-        if(proc.ExitCode!=0) throw new Exception(err.Length==0?"Đã dừng.":err[Math.Max(0,err.Length-900)..]);
+        if(proc.ExitCode!=0) throw new Exception(err.Length==0?"Đã dừng.":err.Substring(Math.Max(0,err.Length-900)));
+#if NETFRAMEWORK
+        return json.Deserialize<T>(await output)!;
+#else
         return JsonSerializer.Deserialize<T>(await output)!;
+#endif
     }
 }
