@@ -15,7 +15,7 @@ with sync_playwright() as p:
   assert page.locator('#download').get_attribute('href') in ['https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349/artifacts/16968709344','https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349']
   assert not page.locator('aside').count()
  page.locator('.actions .button').click()
- page.wait_for_url('**/#cai-dat')
+ page.wait_for_function("location.hash === '#cai-dat' && document.querySelector('#cai-dat').getBoundingClientRect().top < innerHeight",timeout=5000)
  page.locator('#download').scroll_into_view_if_needed()
  page.locator('#cai-dat').screenshot(path='install.png')
  for t in ['story','book','talk']:
