@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phòng thu âm Việt · Long Ngo</title>
+<meta name="description" content="Nghe thử giọng đọc AI tiếng Việt, tìm hiểu cách đọc PDF và làm podcast trên Windows với Phòng thu âm Việt.">
+<meta name="theme-color" content="#faf9f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Lora:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none"><defs>
+<symbol id="wave" viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-20v12m6-17v22m6-14v6" stroke-width="3.7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+</defs></svg>
+<header><div class="wrap"><a class="brand" href="#dau"><svg><use href="#wave"/></svg>Phòng thu âm Việt</a>
+<nav aria-label="Điều hướng chính"><a href="#tinh-nang">Tính năng</a><a href="#cai-dat">Cài đặt</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+<a class="repo" href="https://github.com/Base27-CVNSS/phongthuam">GitHub <svg><use href="#out"/></svg></a></div></header>
+<main id="dau">
+<section class="wrap hero">
+<div class="copy"><div class="eyebrow"><span></span>Ứng dụng cho Windows x64</div>
+<h1>Phòng thu âm<br><em>tiếng Việt</em><i>.</i></h1>
+<p>Biến văn bản thành giọng đọc, thu podcast nhiều vai và nghe tài liệu PDF ngay trên máy tính của bạn.</p>
+<div class="actions"><a class="button" href="#cai-dat">Hướng dẫn cài đặt <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="#tinh-nang">Xem tính năng</a></div>
+<div class="meta">CPU <b>·</b> WAV 48 kHz <b>·</b> Chạy ngoại tuyến sau thiết lập</div></div>
+<div class="demo" id="nghe" role="region" aria-label="Nghe mẫu giọng AI">
+<div class="art" aria-hidden="true">
+<div class="disc"><div></div></div>
+<div class="sleeve">
+<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f47f4a"/><stop offset="1" stop-color="#ffbd7c"/></linearGradient>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<path fill="url(#sky)" d="M0 0H320V320H0Z"/><circle cx="200" cy="119" r="74" fill="#ffebbb"/>
+<path d="M0 136Q54 113 132 155T320 121V320H0" fill="#ee6331"/>
+<path d="M0 191Q80 194 167 153T320 126V320H0" fill="#af472c"/>
+<path d="M0 146C129 159 200 256 320 159V320H0" fill="#397666"/>
+<path d="M0 216C96 230 225 149 320 181V320H0" fill="#124f43"/>
+<path d="M0 190C100 177 172 290 320 206V320H0" fill="#092f2a"/>
+<g id="lines" fill="none" stroke="#ffdb94" stroke-width="1.1"></g>
+<g fill="none" stroke="#402d20" stroke-width="1.6"><path d="M65 85q7-3 13 4 3-9 11-9m-42 21q6-3 10 2 2-7 9-7m34-32q5-3 9 2 1-6 8-6"/></g>
+<path d="M0 0H320V320H0Z" filter="url(#noise)" opacity=".24" style="mix-blend-mode:multiply"/>
+</svg>
+<svg class="mark"><use href="#wave"/></svg><span>THU ÂM VIỆT</span><small>VOL. 01</small>
+</div></div>
+<div class="player">
+<div class="phead"><label for="track">Nghe thử · Giọng AI</label><select id="track"><option value="story">Kể chuyện</option><option value="talk">Hội thoại</option><option value="book">Đọc tài liệu</option></select></div>
+<div class="controls"><button id="toggle" type="button" aria-label="Phát mẫu"><svg><use href="#play"/></svg></button>
+<div class="seek"><svg id="bars" viewBox="0 0 360 48" preserveAspectRatio="none" aria-hidden="true"></svg><input id="seek" aria-label="Vị trí phát" type="range" min="0" max="1000" value="0"></div><time id="time">0:00</time></div>
+<audio id="audio" preload="metadata" src="story.mp3"></audio>
+<div id="msg" role="status"></div>
+<details class="transcript"><summary>Lời đọc</summary><p id="words">Sáng sớm, khi sương còn vương trên những tàu lá dừa, con đò đầu tiên đã rời bến.</p></details>
+</div></div>
+</section>
+<div class="wrap"><aside><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 8 9 11 8-3 9-11V6zM12 7v5m0 4v.2"/></svg><div><strong>Tạm dừng cài đặt.</strong> Đang xác minh cảnh báo tải xuống từ Chrome. Hãy giữ nguyên chế độ bảo vệ.</div><a href="#an-toan">Xem chi tiết →</a></aside></div>
+<section class="wrap block" id="tinh-nang">
+<div class="eyebrow">Tính năng</div><h2>Từ trang viết đến bản thu</h2>
+<div class="columns">
+<article><svg viewBox="0 0 32 32"><path d="M6 3h13l7 7v19H6zM18 3v9h8M11 17h10m-10 5h7"/></svg><h3>Đọc văn bản và PDF</h3><p>Mở TXT hoặc PDF có lớp chữ, chỉnh lại từng dòng trước khi đọc. Tài liệu quét từ ảnh cần nhận dạng chữ trước.</p></article>
+<article><svg viewBox="0 0 32 32"><rect x="11" y="2" width="10" height="18" rx="5"/><path d="M6 14a10 10 0 0 0 20 0M16 24v6m-6 0h12"/></svg><h3>Podcast đến 4 vai</h3><p>Gán một giọng cho mỗi nhân vật bằng ký hiệu @1 đến @4. Chỉnh khoảng nghỉ rồi xuất tệp WAV kèm phụ đề SRT.</p></article>
+<article><svg viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-20v12m6-17v22m6-14v6"/></svg><h3>Nhân bản giọng</h3><p>Dùng mẫu WAV dài 3–8 giây, một người nói trong không gian yên tĩnh. Chỉ sử dụng giọng khi đã được cho phép.</p></article></div>
+</section>
+<section class="band" id="cai-dat"><div class="wrap split">
+<div><div class="eyebrow">Windows x64</div><h2>Hướng dẫn cài đặt</h2><p>Các bước tham khảo cho bản thử nghiệm. Chỉ tiếp tục sau khi cảnh báo được giải quyết.</p></div>
+<div class="steps"><div id="an-toan"><h3>Kiểm tra cảnh báo trước</h3><p>Bản thử nghiệm chưa ký số. Nếu Chrome chặn tệp, hãy dừng tải. Trong Bảo mật Windows, mở Lịch sử bảo vệ và đối chiếu thời điểm tải. Không khôi phục tệp bị cách ly.</p><a href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349">Xem nhật ký kiểm tra ↗</a></div>
+<ol>
+<li><h3>Chuẩn bị máy</h3><p>Cần Python 3.12 x64 kèm trình khởi chạy <code>py</code>, .NET Desktop Runtime 8 x64 và Internet cho lần thiết lập đầu.</p></li>
+<li><h3>Thiết lập lần đầu</h3><p>Khi có bản được phép cài, đối chiếu SHA-256 của gói với kết quả trên GitHub. Giải nén toàn bộ gói vào thư mục có quyền ghi. Đọc điều khoản rồi mở <code>studio/setup.cmd</code> để tải mô hình và chạy thử.</p></li>
+<li><h3>Tạo bản thu đầu tiên</h3><p>Mở <code>studio/PhongThuAm.exe</code>, chọn giọng và nhập vài câu tiếng Việt. Chọn <b>Xuất WAV + SRT</b>, đặt tên mới và nghe lại.</p></li>
+</ol></div></div></section>
+<section class="wrap block split" id="hoi-dap"><h2>Hỏi đáp</h2><div class="faq">
+<details><summary>Có cần card đồ họa rời không?</summary><p>Không. Bản Windows dùng VieNeu Turbo INT8 qua ONNX Runtime trên CPU. Tốc độ đọc phụ thuộc vào bộ xử lý của máy.</p></details>
+<details><summary>Văn bản và giọng mẫu được xử lý ở đâu?</summary><p>Ứng dụng xử lý trên máy sau khi cài xong mô hình. Trang này chỉ phát ba đoạn thu sẵn bằng AI, không yêu cầu tải giọng cá nhân lên.</p></details>
+<details><summary>Viết kịch bản hai người như thế nào?</summary><p>Mỗi lượt nói nằm trên một dòng. Bắt đầu bằng mã vai, sau đó thêm một dấu cách và lời thoại.</p><blockquote>@1 Cuối tuần này, mình đi đâu nhỉ?<br>@2 Về Bến Tre nhé!</blockquote></details>
+<details><summary>Vì sao vẫn cảnh báo dù đã quét ZIP?</summary><p>ClamAV không phát hiện tệp nhiễm trong lần quét ngày 16/12/2026. Kết quả này chưa giải thích cảnh báo trên máy người dùng và chưa bao gồm mô hình tải sau. <a href="https://support.google.com/chrome/answer/6261569?hl=vi">Xem hướng dẫn Google</a>.</p></details>
+</div></section></main>
+<footer><div class="wrap"><span>Phòng thu âm Việt <b>·</b> By Long Ngo</span><a href="https://github.com/Base27-CVNSS/phongthuam/blob/main/studio/LICENSE">Mã mới MIT</a><a href="https://github.com/Base27-CVNSS/phongthuam/blob/main/LICENSE">Mã gốc Apache 2.0</a><a href="#dau">Lên đầu ↑</a></div></footer>
+</body></html>

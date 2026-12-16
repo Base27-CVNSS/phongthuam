@@ -1,0 +1,79 @@
+name: Website
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml', 'scripts/site_samples.py', 'scripts/site_test.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render Vietnamese speech
+        shell: pwsh
+        run: |
+          python -m pip install --only-binary=:all: -r studio/requirements.txt
+          if ($LASTEXITCODE) { exit 1 }
+          $env:HF_HOME = "$PWD/studio/models"
+          python -X utf8 scripts/fetch_models.py
+          if ($LASTEXITCODE) { exit 1 }
+          python -X utf8 scripts/site_samples.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: site/
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-preview
+          path: site
+      - run: pip install playwright && python scripts/site_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-tests
+          path: "*.png"
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-preview
+          path: site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check public page
+        run: |
+          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}?build=${GITHUB_SHA}" | grep -F 'Phòng thu âm Việt'
