@@ -6,16 +6,16 @@ Bản thử nghiệm cho Windows x64. WinForms điều phối tác vụ, C++ x�
 
 Dừng tải và ghi lại tên tệp cùng cảnh báo trong `chrome://downloads`. Giữ nguyên Duyệt web an toàn và Windows Defender. Nếu Chrome đề nghị kiểm tra tệp đáng nghi, có thể dùng chức năng đó theo [hướng dẫn Google](https://support.google.com/chrome/answer/6261569?hl=vi). Không chạy tệp bị chặn.
 
-Trong GitHub Actions, chỉ xem xét bản dựng có cả hai tác vụ **windows** và **verify** thành công. Mục Summary ghi trạng thái Authenticode, SHA-256 của ZIP và kết quả ClamAV. Với tệp đã được phép tải, có thể đọc mã bằng PowerShell từ thư mục chứa ZIP trước khi mở.
+Trên [trang cài đặt](https://base27-cvnss.github.io/phongthuam/#cai-dat), mở **Kiểm tra SHA-256**. Đối chiếu kết quả PowerShell trong thư mục tải xuống trước khi mở tệp.
 
-    Get-FileHash .\PhongThuAm-win-x64.zip -Algorithm SHA256
+    Get-FileHash .\PhongThuAm-Setup-x64.exe -Algorithm SHA256
 
-Nếu mã khác với dòng current.zip của cùng lần chạy, hãy xóa tệp. Mã trùng chỉ xác nhận nội dung khớp. Bản thử nghiệm chưa ký số. Quét gói ZIP không bao gồm các phụ thuộc và mô hình tải sau khi chạy setup. Nếu còn cảnh báo, gửi tên cảnh báo, mã lần chạy và tên tệp cho người bảo trì, không gửi dữ liệu cá nhân.
+Nếu mã khác nhau, hãy xóa tệp. Mã trùng chỉ xác nhận nội dung khớp. Bộ cài chưa ký số. Quy trình Website quét bằng ClamAV cả bộ cài lẫn các tệp đầu vào trước khi xuất bản.
 
 ## Chạy trên PC
 
-1. Chuẩn bị Python 3.12 x64 có trình khởi chạy py và .NET Desktop Runtime 8 x64. Giải nén toàn bộ gói PhongThuAm-win-x64 từ GitHub Actions vào thư mục ngắn có quyền ghi. Giữ nguyên cấu trúc.
-2. Đọc DIEU-KHOAN.md và thông báo giấy phép ở thư mục cha. Mở studio/setup.cmd một lần khi có mạng. Lệnh tạo môi trường riêng, tải phụ thuộc và mô hình, thử đọc hai câu rồi mở ứng dụng. Không cần quyền quản trị cho bước này. Lần sau mở studio/PhongThuAm.exe.
+1. Tải bộ cài Windows x64 trực tiếp từ trang dự án. Bộ cài chứa sẵn .NET, Python, các thư viện và mô hình. Không cần tài khoản, không yêu cầu cài công cụ lập trình.
+2. Chỉ tiếp tục khi không có cảnh báo và đã kiểm tra tệp. Đọc điều khoản, chọn Install. Giữ tùy chọn mở ứng dụng rồi bấm Finish. Lần sau dùng biểu tượng trên màn hình hoặc menu Start. Gỡ qua mục ứng dụng đã cài của Windows.
 3. Chọn giọng cho từng vai. Dòng không có tiền tố dùng vai 1. Muốn nhân bản, chọn WAV 3–8 giây sạch, một người nói, xác nhận quyền sử dụng. Chỉ dùng giọng đã được cho phép. Mẫu không được lưu vào hồ sơ giọng.
 4. Nhập văn bản hoặc mở PDF có lớp chữ, kiểm tra dấu và thứ tự cột. Mỗi dòng tạo một lượt. Chọn tên tệp mới để xuất WAV mono PCM16 48 kHz có nhãn AI kèm SRT. Mốc thời gian theo lượt, đoạn quá dài sẽ được chia nhỏ.
 
@@ -43,7 +43,7 @@ Công cụ gọi run_inference.py, giữ các dòng có tiền tố vai. Xem l�
 
 ## Giới hạn và dung lượng
 
-Không gói React, máy chủ API, CUDA, PyTorch, Kokoro, Supertonic hay trọng số vào tệp tải ban đầu. Thư mục src giữ mã lõi gốc, kể cả một số nhánh mã không được gọi. Tính cả thư mục env và models khi đo sau cài đặt. Trong PowerShell tại thư mục đã giải nén chạy
+Bộ cài ngoại tuyến kèm VieNeu Turbo INT8 và MOSS. Không gói React, máy chủ API, CUDA, PyTorch, Kokoro hay Supertonic. Thư mục src giữ mã lõi gốc, kể cả một số nhánh mã không được gọi. Bản ZIP trong quy trình Studio Windows CPU dành cho lập trình viên. Muốn đo dung lượng thực tế, mở PowerShell tại thư mục đã cài và chạy
 
     (Get-ChildItem -Recurse -File | Measure-Object Length -Sum).Sum / 1MB
 

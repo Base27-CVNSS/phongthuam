@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml', 'scripts/site_samples.py', 'scripts/site_test.py']
+    paths: ['site/**', '.github/workflows/pages.yml', 'scripts/site_samples.py', 'scripts/site_test.py', 'studio/**', 'src/**', 'scripts/fetch_models.py', 'apps/model_catalog.py', 'apps/runtime_paths.py', 'DIEU-KHOAN.md', 'THIRD-PARTY-NOTICES.md', 'NOTICE']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: windows-2022
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,6 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build CPU mixer
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cd studio
+          cl /std:c++17 /O1 /MT /LD mixer.cpp /link /OUT:mixer.dll || exit /b 1
       - name: Render Vietnamese speech
         shell: pwsh
         run: |
@@ -29,10 +38,39 @@ jobs:
           python -X utf8 scripts/fetch_models.py
           if ($LASTEXITCODE) { exit 1 }
           python -X utf8 scripts/site_samples.py
+      - name: Build and test offline installer
+        shell: pwsh
+        run: ./studio/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-input
+          path: payload.tar
+          retention-days: 1
+          compression-level: 1
       - uses: actions/upload-artifact@v4
         with:
           name: website-preview
           path: site/
+  scan:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: scan-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-preview
+          path: site
+      - name: Check installer and scan distribution files
+        run: |
+          set -euo pipefail
+          (cd site && sha256sum -c SHA256.txt)
+          mkdir inspect
+          tar -xf payload.tar -C inspect
+          cp site/PhongThuAm-Setup-x64.exe inspect/
+          docker run --rm --network none --mount "type=bind,src=$PWD/inspect,dst=/inspect,readonly" --entrypoint clamscan clamav/clamav:stable --recursive --infected --max-filesize=900M --max-scansize=1600M --fail-if-cvd-older-than=7 /inspect | tee -a "$GITHUB_STEP_SUMMARY"
   test:
     needs: build
     runs-on: ubuntu-latest
@@ -51,7 +89,7 @@ jobs:
           name: screen-tests
           path: "*.png"
   deploy:
-    needs: test
+    needs: [scan, test]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -78,5 +116,7 @@ jobs:
         run: |
           curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}?build=${GITHUB_SHA}" -o published.html
           grep -F 'id="download"' published.html
+          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}PhongThuAm-Setup-x64.exe?build=${GITHUB_SHA}" -o PhongThuAm-Setup-x64.exe
+          sha256sum -c site/SHA256.txt
           grep -F 'Tải về cho Windows' published.html
           if grep -Fq '<aside>' published.html; then exit 1; fi

@@ -67,20 +67,20 @@
 <section class="band" id="cai-dat"><div class="wrap split">
 <div class="download"><div class="eyebrow">Windows x64 · Bản thử nghiệm</div><h2>Tải về và cài đặt</h2>
 <p id="an-toan">Bản này chưa ký số. Cảnh báo Chrome vẫn đang được xác minh. Nếu trình duyệt hoặc Windows chặn tệp, hãy dừng tải và không chạy tệp.</p>
-<a class="button" id="download" aria-describedby="an-toan package-info" href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349/artifacts/16968709344"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Tải về cho Windows</a>
-<p id="package-info">ZIP · 1,10 MiB · Cần đăng nhập GitHub</p>
-<details class="hash"><summary>Kiểm tra SHA-256</summary><code>e8421ecc368db507b3b9fad5f37f117d7fdb31b82946cc385f8eaaf4d5f3cc51</code><a href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349">Xem nhật ký kiểm tra ↗</a></details></div>
+<a class="button" id="download" aria-describedby="an-toan package-info" href="./PhongThuAm-Setup-x64.exe" download="PhongThuAm-Setup-x64.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Tải về cho Windows</a>
+<p id="package-info">EXE · INSTALLER_SIZE MiB · Cài đặt ngoại tuyến</p>
+<details class="hash"><summary>Kiểm tra SHA-256</summary><code>INSTALLER_HASH</code><a href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/BUILD_RUN">Xem nhật ký kiểm tra ↗</a></details></div>
 <div class="steps">
 <ol>
-<li><h3>Chuẩn bị máy</h3><p>Cần Python 3.12 x64 kèm trình khởi chạy <code>py</code>, .NET Desktop Runtime 8 x64 và Internet cho lần thiết lập đầu.</p></li>
-<li><h3>Thiết lập lần đầu</h3><p>Chỉ cài khi cảnh báo đã được giải quyết và SHA-256 khớp với gói trên GitHub. Giải nén toàn bộ gói vào thư mục có quyền ghi. Đọc điều khoản rồi mở <code>studio/setup.cmd</code> để tải mô hình và chạy thử.</p></li>
-<li><h3>Tạo bản thu đầu tiên</h3><p>Mở <code>studio/PhongThuAm.exe</code>, chọn giọng và nhập vài câu tiếng Việt. Chọn <b>Xuất WAV + SRT</b>, đặt tên mới và nghe lại.</p></li>
+<li><h3>Tải bộ cài</h3><p>Dùng Windows x64. Bộ cài có sẵn Python, .NET và mô hình tiếng Việt. Dữ liệu sau cài đặt chiếm khoảng PAYLOAD_SIZE MiB. Chừa thêm dung lượng cho bộ cài và bản thu.</p></li>
+<li><h3>Cài cho tài khoản hiện tại</h3><p>Chỉ tiếp tục khi không có cảnh báo và mã SHA-256 khớp. Mở <code>PhongThuAm-Setup-x64.exe</code>, đọc điều khoản rồi chọn <b>Install</b>. Không cần cài thêm phần mềm.</p></li>
+<li><h3>Mở và thu âm</h3><p>Giữ tùy chọn <b>Mở Phòng thu âm Việt</b> rồi chọn <b>Finish</b>. Chọn giọng, nhập văn bản và bấm <b>Xuất WAV + SRT</b>. Lần sau mở từ màn hình nền.</p></li>
 </ol></div></div></section>
 <section class="wrap block split" id="hoi-dap"><h2>Hỏi đáp</h2><div class="faq">
 <details><summary>Có cần card đồ họa rời không?</summary><p>Không. Bản Windows dùng VieNeu Turbo INT8 qua ONNX Runtime trên CPU. Tốc độ đọc phụ thuộc vào bộ xử lý của máy.</p></details>
 <details><summary>Văn bản và giọng mẫu được xử lý ở đâu?</summary><p>Ứng dụng xử lý trên máy sau khi cài xong mô hình. Trang này chỉ phát ba đoạn thu sẵn bằng AI, không yêu cầu tải giọng cá nhân lên.</p></details>
 <details><summary>Viết kịch bản hai người như thế nào?</summary><p>Mỗi lượt nói nằm trên một dòng. Bắt đầu bằng mã vai, sau đó thêm một dấu cách và lời thoại.</p><blockquote>@1 Cuối tuần này, mình đi đâu nhỉ?<br>@2 Về Bến Tre nhé!</blockquote></details>
-<details><summary>Vì sao vẫn cảnh báo dù đã quét ZIP?</summary><p>ClamAV không phát hiện tệp nhiễm trong lần quét ngày 16/12/2026. Kết quả này chưa giải thích cảnh báo trên máy người dùng và chưa bao gồm mô hình tải sau. <a href="https://support.google.com/chrome/answer/6261569?hl=vi">Xem hướng dẫn Google</a>.</p></details>
+<details><summary>Vì sao vẫn có cảnh báo bảo mật?</summary><p>Bộ cài thử nghiệm chưa ký số. Kết quả quét tự động không bảo đảm tệp an toàn trên mọi máy. Nếu Chrome hoặc Windows chặn, hãy giữ nguyên bảo vệ và không chạy tệp. <a href="https://support.google.com/chrome/answer/6261569?hl=vi">Hướng dẫn của Google</a>.</p></details>
 </div></section></main>
 <footer><div class="wrap"><span>Phòng thu âm Việt <b>·</b> By Long Ngo</span><a href="https://github.com/Base27-CVNSS/phongthuam/blob/main/studio/LICENSE">Mã mới MIT</a><a href="https://github.com/Base27-CVNSS/phongthuam/blob/main/LICENSE">Mã gốc Apache 2.0</a><a href="#dau">Lên đầu ↑</a></div></footer>
 </body></html>

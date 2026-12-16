@@ -2,14 +2,14 @@
 
 Bản thử nghiệm cho Windows x64 chạy trên CPU với VieNeu Turbo INT8. Giao diện WinForms hỗ trợ đọc văn bản, PDF có lớp chữ, podcast tối đa 4 vai và giọng mẫu WAV có xác nhận quyền sử dụng. Bản thu xuất ra WAV mono 48 kHz kèm phụ đề SRT.
 
-**[Hướng dẫn cài đặt](studio/README.md)** · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/studio.yml?query=branch%3Amain)
+**[Bộ cài Windows x64 ngoại tuyến](https://base27-cvnss.github.io/phongthuam/#cai-dat)** · [Hướng dẫn](studio/README.md) · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/pages.yml?query=branch%3Amain)
 
 > [!WARNING]
-> **Đang xác minh cảnh báo tải xuống trên Windows.** Đã có báo cáo Chrome chặn gói PhongThuAm-win-x64. Tạm dừng cài đặt. Không khôi phục tệp bị cách ly, thêm ngoại lệ hay tắt bảo vệ. Bản thử nghiệm chưa ký số.
+> **Đang xác minh cảnh báo tải xuống trên Windows.** Đã có báo cáo Chrome chặn gói PhongThuAm-win-x64. Nếu bị cảnh báo, hãy dừng cài đặt. Không khôi phục tệp bị cách ly, thêm ngoại lệ hay tắt bảo vệ. Bản thử nghiệm chưa ký số.
 
 Nếu thấy “Đã phát hiện thấy vi-rút”, hãy mở **Bảo mật Windows → Lịch sử bảo vệ** và tìm sự kiện cùng thời điểm tải. Nếu dùng phần mềm chống vi-rút khác, kiểm tra nhật ký của phần mềm đó. Ghi lại thông báo chính xác, tên mối đe dọa nếu có và tên tệp bị ảnh hưởng. Che tên tài khoản và đường dẫn riêng tư khi chia sẻ. Không gửi mẫu giọng, tài liệu hoặc tệp thực thi.
 
-[Hướng dẫn của Google](https://support.google.com/chrome/answer/2898334?hl=vi) · [Lịch sử bảo vệ của Microsoft](https://support.microsoft.com/vi-vn/windows/security/windows-security/protection-history-in-the-windows-security-app) · [Quy trình kiểm tra ZIP](studio/README.md#khi-chrome-chặn-tải-xuống)
+[Hướng dẫn của Google](https://support.google.com/chrome/answer/2898334?hl=vi) · [Lịch sử bảo vệ của Microsoft](https://support.microsoft.com/vi-vn/windows/security/windows-security/protection-history-in-the-windows-security-app) · [Kiểm tra tệp tải về](studio/README.md#khi-chrome-chặn-tải-xuống)
 
 ### Kiểm tra ngày 16/12/2026
 

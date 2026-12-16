@@ -59,10 +59,3 @@ audio.onerror=failure;
 if(audio.error)failure();
 update();
 
-// GitHub Actions archives have a limited lifetime.
-if (Date.now() >= Date.parse('2027-03-16T06:26:16Z')) {
-  const link = $('download');
-  link.href = 'https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349';
-  link.textContent = 'Xem bản dựng trên GitHub';
-  $('package-info').textContent = 'Liên kết tải gói này đã hết hạn.';
-}

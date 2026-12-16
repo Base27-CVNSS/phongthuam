@@ -12,7 +12,9 @@ with sync_playwright() as p:
   if width==1280:page.screenshot(path='desktop.png')
   if width==390:page.screenshot(path='mobile.png')
   assert page.locator('#download svg').is_visible()
-  assert page.locator('#download').get_attribute('href') in ['https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349/artifacts/16968709344','https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349']
+  assert page.locator('#download').get_attribute('href') == './PhongThuAm-Setup-x64.exe'
+  assert page.locator('#download').get_attribute('download') == 'PhongThuAm-Setup-x64.exe'
+  assert 'đăng nhập GitHub' not in page.locator('body').inner_text()
   assert not page.locator('aside').count()
  page.locator('.actions .button').click()
  page.wait_for_function("location.hash === '#cai-dat' && document.querySelector('#cai-dat').getBoundingClientRect().top < innerHeight",timeout=5000)
@@ -24,6 +26,8 @@ with sync_playwright() as p:
   page.wait_for_selector('.playing',timeout=3000)
   page.wait_for_function("document.querySelector('audio').currentTime>0",timeout=5000)
   page.click('button')
+ assert Path('site/PhongThuAm-Setup-x64.exe').is_file()
+ assert Path('site/SHA256.txt').read_text().split()[0] == page.locator('.hash code').text_content()
  page.click('.faq summary:first-of-type')
  assert page.locator('.faq details[open]').count()==1
  assert page.evaluate('Array.from(document.links).filter(a=>a.hash && a.href.startsWith("file:")).every(a=>document.querySelector(a.hash))')

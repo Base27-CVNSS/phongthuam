@@ -5,9 +5,22 @@ using System.Text.Json;
 internal sealed class Studio : Form
 {
     [STAThread]
-    static void Main() {
+    static void Main(string[] args) {
         ApplicationConfiguration.Initialize();
-        Application.Run(new Studio());
+        using var studio = new Studio();
+        if (args is ["--check-voices"]) {
+            studio.Load += async (_,_) => {
+                try {
+                    var list = await studio.Call<string[][]>(new {op="voices"});
+                    Environment.ExitCode = list.Length > 0 ? 0 : 1;
+                } catch (Exception ex) {
+                    File.WriteAllText(Path.Combine(Path.GetTempPath(),"studio-check.txt"),ex.ToString());
+                    Environment.ExitCode = 1;
+                } finally { studio.Close(); }
+            };
+            studio.checkOnly=true;
+        }
+        Application.Run(studio);
     }
 
     record Voice(string Label, string? Id, string? Ref) {
@@ -24,6 +37,7 @@ internal sealed class Studio : Form
     readonly Button cancel = new() { Text="Dừng", Enabled=false };
     readonly TableLayoutPanel body = new() { Dock=DockStyle.Fill, ColumnCount=1, RowCount=5 };
     Process? active;
+    bool checkOnly;
     string? last;
 
     public Studio() {
@@ -91,14 +105,14 @@ internal sealed class Studio : Form
         });
         cancel.Click+=(_,_)=>Stop();
         FormClosing+=(_,_)=>Stop();
-        Shown+=async (_,_)=>await Busy(async () => {
+        Shown+=async (_,_)=>{ if(checkOnly) return; await Busy(async () => {
             var list=await Call<string[][]>(new {op="voices"});
             if(list.Length==0) throw new Exception("Thiếu giọng cài sẵn.");
             for(int i=0;i<roles.Length;i++){
                 foreach(var pair in list) roles[i].Items.Add(new Voice(pair[0],pair[1],null));
                 roles[i].SelectedIndex=i%list.Length;
             }
-        });
+        }); };
     }
 
     FlowLayoutPanel Row(int index) {
@@ -130,7 +144,8 @@ internal sealed class Studio : Form
     }
     async Task<T> Call<T>(object payload) {
         string root=AppContext.BaseDirectory;
-        var start=new ProcessStartInfo(Path.Combine(root,"env","Scripts","python.exe")) {
+        string runtime=Path.Combine(root,"runtime","python.exe");
+        var start=new ProcessStartInfo(File.Exists(runtime) ? runtime : Path.Combine(root,"env","Scripts","python.exe")) {
             WorkingDirectory=root,UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,
             RedirectStandardOutput=true,RedirectStandardError=true,StandardErrorEncoding=Encoding.UTF8,
             StandardInputEncoding=new UTF8Encoding(false)
