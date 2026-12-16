@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml', 'scripts/site_samples.py', 'scripts/site_test.py', 'studio/**', 'src/**', 'scripts/fetch_models.py', 'apps/model_catalog.py', 'apps/runtime_paths.py', 'DIEU-KHOAN.md', 'THIRD-PARTY-NOTICES.md', 'NOTICE']
+    paths: ['site/**', '.github/workflows/pages.yml', 'scripts/site_samples.py', 'scripts/site_test.py', 'scripts/pages_assets.py', 'scripts/pages_verify.sh', 'apps/**', 'LICENSE', 'studio/**', 'src/**', 'scripts/fetch_models.py', 'apps/model_catalog.py', 'apps/runtime_paths.py', 'DIEU-KHOAN.md', 'THIRD-PARTY-NOTICES.md', 'NOTICE']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,25 +11,34 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      reused: ${{ steps.assets.outputs.reused }}
     runs-on: windows-2022
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Compare installer sources and verify public assets
+        id: assets
+        run: python scripts/pages_assets.py restore
       - uses: actions/setup-dotnet@v4
+        if: steps.assets.outputs.reused != 'true'
         with:
           dotnet-version: 8.0.x
       - name: Build CPU mixer
+        if: steps.assets.outputs.reused != 'true'
         shell: cmd
         run: |
           call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
           cd studio
           cl /std:c++17 /O1 /MT /LD mixer.cpp /link /OUT:mixer.dll || exit /b 1
       - name: Render Vietnamese speech
+        if: steps.assets.outputs.reused != 'true'
         shell: pwsh
         run: |
           python -m pip install --only-binary=:all: -r studio/requirements.txt
@@ -39,9 +48,16 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           python -X utf8 scripts/site_samples.py
       - name: Build and test offline installer
+        if: steps.assets.outputs.reused != 'true'
         shell: pwsh
-        run: ./studio/package.ps1
+        run: |
+          ./studio/package.ps1
+          git restore --source=HEAD -- site/index.html
+          $size = [Math]::Round((Get-ChildItem bundle -Recurse -File | Measure-Object Length -Sum).Sum / 1MB, 2)
+          @{source=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; disk=$size} | ConvertTo-Json | Set-Content build-info.json -Encoding utf8
+      - run: python scripts/pages_assets.py publish
       - uses: actions/upload-artifact@v4
+        if: steps.assets.outputs.reused != 'true'
         with:
           name: scan-input
           path: payload.tar
@@ -51,7 +67,9 @@ jobs:
         with:
           name: website-preview
           path: site/
+          compression-level: 0
   scan:
+    if: needs.build.outputs.reused != 'true'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -89,7 +107,10 @@ jobs:
           name: screen-tests
           path: "*.png"
   deploy:
-    needs: [scan, test]
+    needs: [build, scan, test]
+    if: >-
+      always() && !cancelled() && needs.build.result == 'success' && needs.test.result == 'success' &&
+      (needs.scan.result == 'success' || (needs.scan.result == 'skipped' && needs.build.outputs.reused == 'true'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -103,20 +124,22 @@ jobs:
         with:
           name: website-preview
           path: site
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+          sparse-checkout: scripts
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Allow Pages artifact metadata to propagate
+        run: sleep 12
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Check public page
-        run: |
-          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}?build=${GITHUB_SHA}" -o published.html
-          grep -F 'id="download"' published.html
-          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}PhongThuAm-Setup-x64.exe?build=${GITHUB_SHA}" -o PhongThuAm-Setup-x64.exe
-          sha256sum -c site/SHA256.txt
-          grep -F 'Tải về cho Windows' published.html
-          if grep -Fq '<aside>' published.html; then exit 1; fi
+      - name: Verify root page and installer after CDN propagation
+        timeout-minutes: 15
+        run: bash source/scripts/pages_verify.sh "${{ steps.deployment.outputs.page_url }}"

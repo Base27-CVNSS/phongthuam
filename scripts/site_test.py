@@ -1,10 +1,16 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
+import json, os
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
  page=b.new_page()
  page.on('pageerror',lambda e: print(e))
  page.goto(Path('site/index.html').resolve().as_uri())
+ release=json.loads(Path("site/release.json").read_text())
+ assert release['revision']==os.environ['GITHUB_SHA']==page.locator('meta[name="revision"]').get_attribute('content')
+ assert release['installer']['hashes']['PhongThuAm-Setup-x64.exe']==page.locator('.hash code').text_content()
+ assert release['version'] in page.locator('.copy .eyebrow').inner_text()
+ assert 'INSTALLER_SIZE' not in page.content() and 'PAYLOAD_SIZE' not in page.content()
  page.evaluate("document.fonts.ready"); assert page.evaluate("document.fonts.check('16px Lora')")
  for width in [320,390,768,820,1280,1440]:
   page.set_viewport_size(dict(width=width,height=880))

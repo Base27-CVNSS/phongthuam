@@ -102,3 +102,5 @@ h1{font-size:clamp(41px,10.9vw,68px);margin:16px 0 19px}.copy>p{font-size:16px}.
 .steps li:first-child{margin-top:0;border-top:none;padding-top:0}
 .steps li:first-child:before{top:0}
 @media(max-width:790px){.download .button{justify-content:center;width:100%}}
+
+#refresh a{display:block;margin-top:18px;padding:12px 18px;border-radius:12px;background:#e9f0e9;color:var(--green);font-size:14px}

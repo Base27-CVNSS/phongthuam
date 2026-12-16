@@ -59,3 +59,18 @@ audio.onerror=failure;
 if(audio.error)failure();
 update();
 
+
+async function checkRevision() {
+  if (location.protocol !== 'https:') return;
+  try {
+    const response = await fetch('./release.json?t=' + Date.now(), {cache:'no-store'});
+    if (!response.ok) return;
+    const {revision} = await response.json();
+    const changed = /^[a-f0-9]{40}$/.test(revision) &&
+      revision !== document.querySelector('meta[name="revision"]').content;
+    $('refresh').hidden = !changed;
+    if (changed) $('latest').href = './?v=' + revision + location.hash;
+  } catch { /* The loaded page remains readable offline. */ }
+}
+window.addEventListener('pageshow',checkRevision);
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) checkRevision() });
