@@ -1,0 +1,31 @@
+name: Verify public installer
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-check.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify anonymous download, published digest and installer
+        run: |
+          set -euo pipefail
+          base=https://base27-cvnss.github.io/phongthuam/
+          curl -fsSL --retry 3 --retry-all-errors -D headers "$base" -o public.html
+          grep -iE '^HTTP|^content-type|^content-length' headers
+          head -c 450 public.html
+          echo
+          grep -F 'id="download"' public.html || echo 'Download link missing'
+          curl -fsSL --retry 3 --retry-all-errors "${base}SHA256.txt" -o hashes
+          cat hashes
+          grep -E '^[0-9a-f]{64}  PhongThuAm-Setup-x64.exe$' hashes > expected
+          curl -fsSL --retry 3 --retry-all-errors -D headers "${base}PhongThuAm-Setup-x64.exe" -o PhongThuAm-Setup-x64.exe
+          grep -iE '^HTTP|^content-type|^content-length' headers
+          sha256sum PhongThuAm-Setup-x64.exe
+          sha256sum -c expected
+          grep -F "$(cut -d ' ' -f1 expected)" public.html
+          grep -F 'href="./PhongThuAm-Setup-x64.exe"' public.html
+          ! grep -F 'Cần đăng nhập GitHub' public.html
