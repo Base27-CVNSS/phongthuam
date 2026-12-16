@@ -4,6 +4,8 @@ Bản thử nghiệm cho Windows x64 chạy trên CPU với VieNeu Turbo INT8. G
 
 **[Hướng dẫn cài đặt](studio/README.md)** · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/studio.yml?query=branch%3Amain)
 
+**Nếu Chrome chặn tải xuống, hãy dừng tải và [xem hướng dẫn kiểm tra](studio/README.md#khi-chrome-chặn-tải-xuống).**
+
 1. Mở lần chạy thành công mới nhất của **Studio Windows CPU** trên nhánh `main`. Tải **PhongThuAm-win-x64** trong mục **Artifacts** khi đã đăng nhập GitHub.
 2. Chuẩn bị Python 3.12 x64 có trình khởi chạy `py` và .NET Desktop Runtime 8 x64. Giải nén toàn bộ gói rồi chạy `studio/setup.cmd` khi có Internet để tải mô hình và phụ thuộc.
 3. Mở `studio/PhongThuAm.exe` cho những lần tiếp theo.

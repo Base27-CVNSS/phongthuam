@@ -2,6 +2,16 @@
 
 Bản thử nghiệm cho Windows x64. WinForms điều phối tác vụ, C++ xử lý mức đỉnh và làm mượt hai đầu mỗi lượt, Python gọi VieNeu Turbo ONNX INT8 trên CPU. TypeScript hỗ trợ soạn lời thoại tùy chọn. Không yêu cầu GPU, máy chủ web hoặc Node khi đọc.
 
+## Khi Chrome chặn tải xuống
+
+Dừng tải và ghi lại tên tệp cùng cảnh báo trong `chrome://downloads`. Giữ nguyên Duyệt web an toàn và Windows Defender. Nếu Chrome đề nghị kiểm tra tệp đáng nghi, có thể dùng chức năng đó theo [hướng dẫn Google](https://support.google.com/chrome/answer/6261569?hl=vi). Không chạy tệp bị chặn.
+
+Trong GitHub Actions, chỉ xem xét bản dựng có cả hai tác vụ **windows** và **verify** thành công. Mục Summary ghi trạng thái Authenticode, SHA-256 của ZIP và kết quả ClamAV. Với tệp đã được phép tải, có thể đọc mã bằng PowerShell từ thư mục chứa ZIP trước khi mở.
+
+    Get-FileHash .\PhongThuAm-win-x64.zip -Algorithm SHA256
+
+Nếu mã khác với dòng current.zip của cùng lần chạy, hãy xóa tệp. Mã trùng chỉ xác nhận nội dung khớp. Bản thử nghiệm chưa ký số. Quét gói ZIP không bao gồm các phụ thuộc và mô hình tải sau khi chạy setup. Nếu còn cảnh báo, gửi tên cảnh báo, mã lần chạy và tên tệp cho người bảo trì, không gửi dữ liệu cá nhân.
+
 ## Chạy trên PC
 
 1. Chuẩn bị Python 3.12 x64 có trình khởi chạy py và .NET Desktop Runtime 8 x64. Giải nén toàn bộ gói PhongThuAm-win-x64 từ GitHub Actions vào thư mục ngắn có quyền ghi. Giữ nguyên cấu trúc.

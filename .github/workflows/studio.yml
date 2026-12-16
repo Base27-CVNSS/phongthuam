@@ -17,6 +17,9 @@ permissions:
   contents: read
 jobs:
   windows:
+    outputs:
+      artifact_id: ${{ steps.package.outputs.artifact-id }}
+      digest: ${{ steps.package.outputs.artifact-digest }}
     runs-on: windows-2022
     timeout-minutes: 25
     steps:
@@ -63,8 +66,61 @@ jobs:
           Get-ChildItem ../ -Recurse -File | Measure-Object Length -Sum
           Remove-Item env,models -Recurse -Force
           Get-ChildItem ../ -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
-          Get-FileHash PhongThuAm.exe,mixer.dll | ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } | Set-Content SHA256.txt
+          $files = Get-ChildItem .. -File -Recurse | Sort-Object FullName
+          $bins = $files | Where-Object Extension -In '.exe','.dll'
+          if ($bins.Count -ne 3) { throw "Unexpected binary count" }
+          foreach ($bin in $bins) {
+            if ($bin.Name -notin 'PhongThuAm.exe','PhongThuAm.dll','mixer.dll') { throw $bin.Name }
+            $sig = Get-AuthenticodeSignature -FilePath $bin.FullName
+            "$($bin.Name) Authenticode = $($sig.Status)" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+            if ($sig.Status -notin 'Valid','NotSigned') { throw $sig.Status }
+          }
+          $root = (Resolve-Path ..).Path
+          $files | ForEach-Object {
+            $rel = [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\','/')
+            "$((Get-FileHash -LiteralPath $_.FullName).Hash.ToLower())  $rel"
+          } | Set-Content ../SHA256.txt -Encoding utf8NoBOM
       - uses: actions/upload-artifact@v4
+        id: package
         with:
           name: PhongThuAm-win-x64
           path: dist/
+
+  verify:
+    needs: windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+    steps:
+      - name: Verify ZIP and all packaged files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKAGE_ID: ${{ needs.windows.outputs.artifact_id }}
+          DIGEST: ${{ needs.windows.outputs.digest }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mkdir audit
+          cd audit
+          fetch_zip() {
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" -o "$2.zip"
+            echo "${3#sha256:}  $2.zip" | sha256sum --check
+            sha256sum "$2.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          fetch_zip "$PACKAGE_ID" current "$DIGEST"
+          unzip -q current.zip -d current
+          (cd current && sha256sum -c SHA256.txt && test "$(wc -l < SHA256.txt)" -eq "$(find . -type f ! -name SHA256.txt | wc -l)")
+          # One-time check of the exact archive reported by the user.
+          if [[ "$BEFORE" == "a975e6037bb5807c3fef9a4c54d3d2e5fafde4d9" && "$GITHUB_REF_NAME" == main ]]; then
+            fetch_zip 16969601293 reported 36c2d20528150e3204299090f1ecf0a37b156041c3baf63dc677a4050f1e63d0
+            unzip -q reported.zip -d reported
+          fi
+      - name: Scan archives and unpacked files with ClamAV
+        run: |
+          set -euo pipefail
+          docker pull clamav/clamav:stable
+          docker run --rm --network none --mount "type=bind,src=$PWD/audit,dst=/audit,readonly" \
+            --entrypoint clamscan clamav/clamav:stable --recursive --infected --fail-if-cvd-older-than=7 /audit | tee -a "$GITHUB_STEP_SUMMARY"
