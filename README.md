@@ -1,4 +1,21 @@
-> **[Phòng thu âm tiếng Việt cho Windows • By Long Ngo](studio/README.md)** — Bản thử nghiệm CPU INT8, WinForms, WAV 48 kHz. [Kiểm tra bản dựng](../../actions/workflows/studio.yml). Phần bên dưới mô tả CIT gốc.
+# Phòng thu âm tiếng Việt • By Long Ngo
+
+Bản thử nghiệm cho Windows x64 chạy trên CPU với VieNeu Turbo INT8. Giao diện WinForms hỗ trợ đọc văn bản, PDF có lớp chữ, podcast tối đa 4 vai và giọng mẫu WAV có xác nhận quyền sử dụng. Bản thu xuất ra WAV mono 48 kHz kèm phụ đề SRT.
+
+**[Hướng dẫn cài đặt](studio/README.md)** · [Mã nguồn Windows](studio/) · [Bản dựng từ main](https://github.com/Base27-CVNSS/phongthuam/actions/workflows/studio.yml?query=branch%3Amain)
+
+1. Mở lần chạy thành công mới nhất của **Studio Windows CPU** trên nhánh `main`. Tải **PhongThuAm-win-x64** trong mục **Artifacts** khi đã đăng nhập GitHub.
+2. Chuẩn bị Python 3.12 x64 có trình khởi chạy `py` và .NET Desktop Runtime 8 x64. Giải nén toàn bộ gói rồi chạy `studio/setup.cmd` khi có Internet để tải mô hình và phụ thuộc.
+3. Mở `studio/PhongThuAm.exe` cho những lần tiếp theo.
+
+Mã mới trong [studio](studio/LICENSE) dùng giấy phép MIT. Mã kế thừa của CIT Voice Studio và VieNeu giữ [Apache 2.0](LICENSE). Xem [thông báo bên thứ ba](THIRD-PARTY-NOTICES.md) và [điều khoản sử dụng](DIEU-KHOAN.md).
+
+## Tài liệu dự án gốc
+
+Các tính năng đa ngôn ngữ, GPU, API và bộ cài đa nền tảng dưới đây thuộc CIT Voice Studio gốc. Xem [giới hạn của bản Windows CPU](studio/README.md#giới-hạn-và-dung-lượng) trước khi cài đặt.
+
+<details>
+<summary>Xem tài liệu CIT Voice Studio</summary>
 
 <div align="center">
 
@@ -602,3 +619,6 @@ Mô hình Kokoro-82M © hexgrad, giấy phép [Apache-2.0](https://huggingface.c
 - Mã nguồn mở, theo giấy phép Apache-2.0. Muốn sửa code hoặc góp ý: xem [CONTRIBUTING.md](CONTRIBUTING.md).
 - Giấy phép các thư viện đi kèm: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Quyền riêng tư: [PRIVACY.md](PRIVACY.md) - ứng dụng không thu thập dữ liệu.
 - Audio bạn tạo ra thuộc về bạn. Bạn tự chịu trách nhiệm về nội dung (xem [Sử dụng có trách nhiệm](#sử-dụng-có-trách-nhiệm)).
+
+
+</details>

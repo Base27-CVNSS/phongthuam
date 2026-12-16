@@ -1,8 +1,17 @@
 name: Studio Windows CPU
 on:
   push:
-    branches: [studio-vi-cpu]
-    paths: ['studio/**', '.github/workflows/studio.yml']
+    branches: [main, studio-vi-cpu]
+    paths:
+      - 'studio/**'
+      - '.github/workflows/studio.yml'
+      - 'src/**'
+      - 'scripts/fetch_models.py'
+      - 'apps/runtime_paths.py'
+      - 'apps/model_catalog.py'
+      - 'LICENSE'
+      - 'THIRD-PARTY-NOTICES.md'
+      - 'DIEU-KHOAN.md'
   workflow_dispatch:
 permissions:
   contents: read
