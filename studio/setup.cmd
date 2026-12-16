@@ -1,0 +1,14 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+py -3.12 -m venv env || goto fail
+env\Scripts\python -m pip install --only-binary=:all: -r requirements.txt || goto fail
+set "HF_HOME=%CD%\models"
+env\Scripts\python -X utf8 ..\scripts\fetch_models.py || goto fail
+env\Scripts\python -I -X utf8 test.py --real || goto fail
+start "" PhongThuAm.exe
+exit /b 0
+:fail
+echo Khong the cai dat. Hay kiem tra Python 3.12 x64 va ket noi mang.
+pause
+exit /b 1

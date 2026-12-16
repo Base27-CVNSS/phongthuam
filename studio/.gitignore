@@ -1,0 +1,12 @@
+env/
+models/
+bin/
+obj/
+__pycache__/
+*.dll
+*.exp
+*.obj
+*.lib
+*.wav
+*.srt
+PhongThuAm.*

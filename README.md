@@ -1,3 +1,5 @@
+> **[Phòng thu âm tiếng Việt cho Windows • By Long Ngo](studio/README.md)** — Bản thử nghiệm CPU INT8, WinForms, WAV 48 kHz. [Kiểm tra bản dựng](../../actions/workflows/studio.yml). Phần bên dưới mô tả CIT gốc.
+
 <div align="center">
 
 <img src="assets/brand/cit-logo.png" width="104" alt="Logo CIT Voice Studio">
