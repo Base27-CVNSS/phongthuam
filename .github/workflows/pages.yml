@@ -76,4 +76,7 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Check public page
         run: |
-          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}?build=${GITHUB_SHA}" | grep -F 'Phòng thu âm Việt'
+          curl -fsSL --retry 4 --retry-all-errors "${{ steps.deployment.outputs.page_url }}?build=${GITHUB_SHA}" -o published.html
+          grep -F 'id="download"' published.html
+          grep -F 'Tải về cho Windows' published.html
+          if grep -Fq '<aside>' published.html; then exit 1; fi

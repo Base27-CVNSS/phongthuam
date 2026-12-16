@@ -27,7 +27,7 @@
 <div class="copy"><div class="eyebrow"><span></span>Ứng dụng cho Windows x64</div>
 <h1>Phòng thu âm<br><em>tiếng Việt</em><i>.</i></h1>
 <p>Biến văn bản thành giọng đọc, thu podcast nhiều vai và nghe tài liệu PDF ngay trên máy tính của bạn.</p>
-<div class="actions"><a class="button" href="#cai-dat">Hướng dẫn cài đặt <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="#tinh-nang">Xem tính năng</a></div>
+<div class="actions"><a class="button" href="#cai-dat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg> Tải về và cài đặt</a><a href="#tinh-nang">Xem tính năng</a></div>
 <div class="meta">CPU <b>·</b> WAV 48 kHz <b>·</b> Chạy ngoại tuyến sau thiết lập</div></div>
 <div class="demo" id="nghe" role="region" aria-label="Nghe mẫu giọng AI">
 <div class="art" aria-hidden="true">
@@ -57,7 +57,6 @@
 <details class="transcript"><summary>Lời đọc</summary><p id="words">Sáng sớm, khi sương còn vương trên những tàu lá dừa, con đò đầu tiên đã rời bến.</p></details>
 </div></div>
 </section>
-<div class="wrap"><aside><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q1 8 9 11 8-3 9-11V6zM12 7v5m0 4v.2"/></svg><div><strong>Tạm dừng cài đặt.</strong> Đang xác minh cảnh báo tải xuống từ Chrome. Hãy giữ nguyên chế độ bảo vệ.</div><a href="#an-toan">Xem chi tiết →</a></aside></div>
 <section class="wrap block" id="tinh-nang">
 <div class="eyebrow">Tính năng</div><h2>Từ trang viết đến bản thu</h2>
 <div class="columns">
@@ -66,11 +65,15 @@
 <article><svg viewBox="0 0 36 36"><path d="M3 15v6m6-12v18m6-23v28m6-20v12m6-17v22m6-14v6"/></svg><h3>Nhân bản giọng</h3><p>Dùng mẫu WAV dài 3–8 giây, một người nói trong không gian yên tĩnh. Chỉ sử dụng giọng khi đã được cho phép.</p></article></div>
 </section>
 <section class="band" id="cai-dat"><div class="wrap split">
-<div><div class="eyebrow">Windows x64</div><h2>Hướng dẫn cài đặt</h2><p>Các bước tham khảo cho bản thử nghiệm. Chỉ tiếp tục sau khi cảnh báo được giải quyết.</p></div>
-<div class="steps"><div id="an-toan"><h3>Kiểm tra cảnh báo trước</h3><p>Bản thử nghiệm chưa ký số. Nếu Chrome chặn tệp, hãy dừng tải. Trong Bảo mật Windows, mở Lịch sử bảo vệ và đối chiếu thời điểm tải. Không khôi phục tệp bị cách ly.</p><a href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349">Xem nhật ký kiểm tra ↗</a></div>
+<div class="download"><div class="eyebrow">Windows x64 · Bản thử nghiệm</div><h2>Tải về và cài đặt</h2>
+<p id="an-toan">Bản này chưa ký số. Cảnh báo Chrome vẫn đang được xác minh. Nếu trình duyệt hoặc Windows chặn tệp, hãy dừng tải và không chạy tệp.</p>
+<a class="button" id="download" aria-describedby="an-toan package-info" href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349/artifacts/16968709344"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>Tải về cho Windows</a>
+<p id="package-info">ZIP · 1,10 MiB · Cần đăng nhập GitHub</p>
+<details class="hash"><summary>Kiểm tra SHA-256</summary><code>e8421ecc368db507b3b9fad5f37f117d7fdb31b82946cc385f8eaaf4d5f3cc51</code><a href="https://github.com/Base27-CVNSS/phongthuam/actions/runs/49734832349">Xem nhật ký kiểm tra ↗</a></details></div>
+<div class="steps">
 <ol>
 <li><h3>Chuẩn bị máy</h3><p>Cần Python 3.12 x64 kèm trình khởi chạy <code>py</code>, .NET Desktop Runtime 8 x64 và Internet cho lần thiết lập đầu.</p></li>
-<li><h3>Thiết lập lần đầu</h3><p>Khi có bản được phép cài, đối chiếu SHA-256 của gói với kết quả trên GitHub. Giải nén toàn bộ gói vào thư mục có quyền ghi. Đọc điều khoản rồi mở <code>studio/setup.cmd</code> để tải mô hình và chạy thử.</p></li>
+<li><h3>Thiết lập lần đầu</h3><p>Chỉ cài khi cảnh báo đã được giải quyết và SHA-256 khớp với gói trên GitHub. Giải nén toàn bộ gói vào thư mục có quyền ghi. Đọc điều khoản rồi mở <code>studio/setup.cmd</code> để tải mô hình và chạy thử.</p></li>
 <li><h3>Tạo bản thu đầu tiên</h3><p>Mở <code>studio/PhongThuAm.exe</code>, chọn giọng và nhập vài câu tiếng Việt. Chọn <b>Xuất WAV + SRT</b>, đặt tên mới và nghe lại.</p></li>
 </ol></div></div></section>
 <section class="wrap block split" id="hoi-dap"><h2>Hỏi đáp</h2><div class="faq">
