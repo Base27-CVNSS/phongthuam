@@ -17,7 +17,10 @@ cmp site/release.json live.json
 grep -F 'href="./PhongThuAm-Setup-x64.exe"' published.html
 if grep -Fq 'Cần đăng nhập GitHub' published.html; then exit 1; fi
 for file in style.css player.js studio.ico; do
-  curl -fsSL --retry 3 --retry-all-errors "${base}${file}?v=$GITHUB_SHA" -o "live-$file"
+  short=$(sha256sum "site/$file" | cut -c1-16)
+  slug="${file%.*}-$short.${file##*.}"
+  grep -Fq "$slug" published.html
+  curl -fsSL --retry 3 --retry-all-errors "${base}$slug" -o "live-$file"
   cmp "site/$file" "live-$file"
 done
 for attempt in {1..6}; do

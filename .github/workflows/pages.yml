@@ -11,6 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    permissions:
+      contents: read
+      actions: read
     outputs:
       reused: ${{ steps.assets.outputs.reused }}
     runs-on: windows-2022
@@ -25,6 +28,8 @@ jobs:
           python-version: '3.12'
       - name: Compare installer sources and verify public assets
         id: assets
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/pages_assets.py restore
       - uses: actions/setup-dotnet@v4
         if: steps.assets.outputs.reused != 'true'
